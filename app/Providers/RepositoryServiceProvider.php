@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Providers;
+
+use App\Repository\Interfaces\PermissionRepositoryInterface;
+use App\Repository\Interfaces\RoleRepositoryInterface;
+use App\Repository\Interfaces\UserRepositoryInterface;
+use App\Repository\PermissionRepository;
+use App\Repository\RoleRepository;
+use App\Repository\UserRepository;
+use Illuminate\Support\ServiceProvider;
+
+class RepositoryServiceProvider extends ServiceProvider
+{
+    /**
+     * All of the container bindings that should be registered.
+     *
+     * @var array<class-string, class-string>
+     */
+    public array $bindings = [
+        PermissionRepositoryInterface::class => PermissionRepository::class,
+        RoleRepositoryInterface::class => RoleRepository::class,
+        UserRepositoryInterface::class => UserRepository::class,
+    ];
+
+    /**
+     * Register any application services.
+     */
+    public function register(): void
+    {
+        //
+    }
+
+    /**
+     * Bootstrap any application services.
+     */
+    public function boot(): void
+    {
+        //
+    }
+}

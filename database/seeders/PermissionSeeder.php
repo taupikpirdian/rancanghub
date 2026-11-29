@@ -1,0 +1,43 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Permission;
+use Illuminate\Database\Seeder;
+use Spatie\Permission\PermissionRegistrar;
+
+class PermissionSeeder extends Seeder
+{
+    /**
+     * @var array<int, string>
+     */
+    public const PERMISSION_NAMES = [
+        'view dashboard',
+        'view users',
+        'create users',
+        'update users',
+        'delete users',
+        'view roles',
+        'create roles',
+        'update roles',
+        'delete roles',
+        'view permissions',
+        'create permissions',
+        'update permissions',
+        'delete permissions',
+    ];
+
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
+
+        foreach (self::PERMISSION_NAMES as $name) {
+            Permission::firstOrCreate(['name' => $name, 'guard_name' => 'web']);
+        }
+
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
+    }
+}

@@ -1,0 +1,303 @@
+.gv-data-table {
+    --gv-table-surface: #ffffff;
+    --gv-table-header: #fafbfc;
+    --gv-table-border: #e5e7eb;
+    --gv-table-separator: #f1f5f9;
+    --gv-table-hover: #f8faff;
+    --gv-table-selected: #eef2ff;
+    --gv-table-primary: #1e293b;
+    --gv-table-secondary: #64748b;
+    --gv-table-muted: #94a3b8;
+    --gv-table-control-border: #e2e8f0;
+    background: var(--gv-table-surface);
+    color: var(--gv-table-primary);
+}
+
+.gv-data-table :is(.user-table-wrap, .role-table-wrap, .permission-table-wrap, .rate-table-wrap, .history-table-wrap) {
+    border-color: var(--gv-table-border);
+    background: var(--gv-table-surface);
+}
+
+.gv-data-table .table-responsive table.table {
+    --bs-table-bg: var(--gv-table-surface);
+    --bs-table-color: var(--gv-table-primary);
+    --bs-table-border-color: var(--gv-table-separator);
+    background: var(--gv-table-surface);
+    color: var(--gv-table-primary);
+    font-size: 13px;
+}
+
+.gv-data-table .table-responsive table.table > thead > tr > th {
+    height: 40px;
+    padding: 10px 14px;
+    border: 0;
+    border-bottom: 1px solid var(--gv-table-border);
+    background: var(--gv-table-header);
+    color: var(--gv-table-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+.gv-data-table .table-responsive table.table > thead > tr > th::after {
+    margin-left: 5px;
+    color: var(--gv-table-muted);
+    font-size: 10px;
+}
+
+.gv-data-table :is(.user-table-wrap, .role-table-wrap, .permission-table-wrap) table.table > thead > tr > th:last-child {
+    min-width: 210px;
+}
+
+.gv-data-table :is(.user-table-wrap, .role-table-wrap, .permission-table-wrap) table.table > thead > tr > th.tablesorter-header:not(:last-child)::after {
+    content: '↕';
+    display: inline-block;
+    position: static;
+    float: none;
+    width: 12px;
+    margin-left: 6px;
+    color: var(--gv-table-muted);
+    font-family: inherit !important;
+    font-size: 12px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.gv-data-table :is(.user-table-wrap, .role-table-wrap, .permission-table-wrap) table.table > thead > tr > th.tablesorter-header-desc:not(:last-child)::after {
+    content: '↓';
+    color: #5b4bc4;
+}
+
+.gv-data-table :is(.user-table-wrap, .role-table-wrap, .permission-table-wrap) table.table > thead > tr > th.tablesorter-header-asc:not(:last-child)::after {
+    content: '↑';
+    color: #5b4bc4;
+}
+
+.gv-data-table :is(.user-table-wrap, .role-table-wrap, .permission-table-wrap) table.table > thead > tr > th:is(.tablesorter-header-asc, .tablesorter-header-desc) {
+    opacity: 1 !important;
+}
+
+.gv-data-table .table-responsive table.table > tbody > tr > td {
+    height: 50px;
+    padding: 7px 14px;
+    border-color: var(--gv-table-separator);
+    background: var(--gv-table-surface);
+    color: var(--gv-table-primary);
+    font-size: 13px;
+    font-weight: 400;
+    vertical-align: middle;
+    box-shadow: none;
+}
+
+.gv-data-table .table-responsive table.table > tbody > tr:hover > td {
+    background: var(--gv-table-hover);
+}
+
+.gv-data-table .table-responsive table.table > tbody > tr:is(.selected, [aria-selected="true"]) > td {
+    background: var(--gv-table-selected);
+}
+
+.gv-data-table .table-responsive table.table > tbody > tr > td :is(strong, .user-profile-text strong, .role-name strong, .permission-name strong, .currency-country-cell strong, .history-batch strong) {
+    color: var(--gv-table-primary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.gv-data-table .table-responsive table.table > tbody > tr > td :is(small, .row-number, .user-phone, .user-date, .role-date, .permission-date, .rate-number, .history-date, .history-notes) {
+    color: var(--gv-table-secondary);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.gv-data-table .table-responsive table.table > tbody > tr > td :is(.user-avatar-circle, .role-name-icon, .permission-name-icon, .history-batch-icon) {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+}
+
+.gv-data-table .table-responsive table.table > tbody > tr > td :is(.user-profile-cell, .role-name, .permission-name, .currency-country-cell, .history-batch) {
+    gap: 9px;
+}
+
+.gv-data-table .role-table-wrap table.table > tbody > tr > td .role-name {
+    min-width: 170px;
+}
+
+.gv-data-table .table-responsive table.table > tbody > tr > td :is(.user-role-badge, .user-branch-badge, .user-status-pill, .role-badge, .rate-status-pill, .currency-code-badge, .history-status, .history-count) {
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.gv-data-table .table-responsive table.table > tbody > tr > td :is(.role-guard, .permission-guard) {
+    gap: 5px;
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--gv-table-secondary);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.gv-data-table .table-responsive table.table > tbody > tr > td :is(.role-guard, .permission-guard) i {
+    font-size: 14px;
+}
+
+.gv-data-table .table-responsive table.table > tbody > tr > td :is(.user-actions, .role-actions, .permission-actions, .rate-actions, .history-actions) {
+    gap: 6px;
+}
+
+.gv-data-table .table-responsive table.table > tbody > tr > td :is(.user-action, .role-action, .permission-action, .rate-action, .history-action) {
+    gap: 5px;
+    min-height: 29px;
+    padding: 0 8px;
+    border-width: 1px;
+    border-radius: 6px;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+.gv-data-table .table-responsive table.table > tbody > tr > td :is(.user-action, .role-action, .permission-action, .rate-action, .history-action) i {
+    font-size: 14px;
+}
+
+.gv-data-table .table-responsive table.table > tbody > tr > td :is(.user-action.view, .role-action.view, .permission-action.view, .history-action) {
+    border-color: #dcd9ff;
+    color: #5b4bc4;
+}
+
+.gv-data-table .table-responsive table.table > tbody > tr > td :is(.user-action.edit, .role-action.edit, .permission-action.edit, .rate-action.edit) {
+    border-color: #d8dee8;
+    color: #475569;
+}
+
+.gv-data-table .table-responsive table.table > tbody > tr > td :is(.user-action.delete, .role-action.delete, .permission-action.delete) {
+    border-color: #fecdd3;
+    color: #be4457;
+}
+
+.gv-data-table .table-responsive table.table > tbody > tr > td :is(.user-action, .role-action, .permission-action, .rate-action, .history-action):hover {
+    background: #f5f3ff;
+}
+
+.gv-data-table .table-responsive table.table > tbody > tr > td :is(.user-action.delete, .role-action.delete, .permission-action.delete):hover {
+    background: #fff1f2;
+}
+
+.gv-data-table :is(.user-toolbar, .role-toolbar, .permission-toolbar, .rate-toolbar, .history-toolbar) :is(.user-search, .role-search, .permission-search, .rate-search, .history-search, .user-filter, .role-filter, .permission-filter, .rate-filter, .history-filter) {
+    height: 36px;
+    padding: 0 11px;
+    border-color: var(--gv-table-control-border);
+    border-radius: 8px;
+    background: var(--gv-table-surface);
+    color: var(--gv-table-secondary);
+    box-shadow: none;
+}
+
+.gv-data-table :is(.user-toolbar, .role-toolbar, .permission-toolbar, .rate-toolbar, .history-toolbar) :is(.user-search, .role-search, .permission-search, .rate-search, .history-search, .user-filter, .role-filter, .permission-filter, .rate-filter, .history-filter):focus-within {
+    border-color: #6554d6;
+    box-shadow: 0 0 0 2px #6554d620;
+}
+
+.gv-data-table :is(.user-toolbar, .role-toolbar, .permission-toolbar, .rate-toolbar, .history-toolbar) :is(.user-search, .role-search, .permission-search, .rate-search, .history-search, .user-filter, .role-filter, .permission-filter, .rate-filter, .history-filter) > i {
+    font-size: 16px;
+}
+
+.gv-data-table :is(.user-toolbar, .role-toolbar, .permission-toolbar, .rate-toolbar, .history-toolbar) :is(input, select) {
+    font-size: 13px;
+}
+
+.gv-data-table :is(.user-toolbar, .role-toolbar, .permission-toolbar, .rate-toolbar, .history-toolbar) :is(.user-refresh, .role-refresh, .permission-refresh, .rate-refresh, .history-refresh, .history-search-button) {
+    width: auto;
+    min-width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+.gv-data-table :is(.user-table-footer, .role-table-footer, .permission-table-footer, .rate-table-footer, .history-table-footer) {
+    padding: 16px 18px;
+    color: var(--gv-table-secondary);
+    font-size: 12px;
+}
+
+.gv-data-table :is(.user-pagination, .role-pagination, .permission-pagination, .rate-pagination, .history-pagination) button {
+    min-width: 31px;
+    height: 31px;
+    padding: 0 5px;
+    border-color: var(--gv-table-border);
+    border-radius: 6px;
+    background: var(--gv-table-surface);
+    color: var(--gv-table-secondary);
+    font-size: 12px;
+    box-shadow: none;
+}
+
+.gv-data-table :is(.user-pagination, .role-pagination, .permission-pagination, .rate-pagination, .history-pagination) button.active {
+    border-color: #5548e8;
+    background: #5548e8;
+    color: #ffffff;
+}
+
+.gv-data-table :is(.user-pagination, .role-pagination, .permission-pagination, .rate-pagination, .history-pagination) button i {
+    font-size: 16px;
+}
+
+body[data-theme="dark"] .gv-data-table {
+    --gv-table-surface: #1e2227;
+    --gv-table-header: #292d3b;
+    --gv-table-border: #393e50;
+    --gv-table-separator: #343a48;
+    --gv-table-hover: #30364b;
+    --gv-table-selected: #34365d;
+    --gv-table-primary: #f4f4f5;
+    --gv-table-secondary: #b7c0d1;
+    --gv-table-muted: #8993a7;
+    --gv-table-control-border: #4b5265;
+}
+
+body[data-theme="dark"] .gv-data-table .table-responsive table.table > tbody > tr > td {
+    border-color: var(--gv-table-separator);
+    background: var(--gv-table-surface);
+    color: var(--gv-table-primary);
+    box-shadow: none;
+}
+
+body[data-theme="dark"] .gv-data-table .table-responsive table.table > thead > tr > th {
+    border-bottom-color: var(--gv-table-border);
+    background: var(--gv-table-header);
+    color: var(--gv-table-secondary);
+}
+
+body[data-theme="dark"] .gv-data-table .table-responsive table.table > tbody > tr:hover > td {
+    background: var(--gv-table-hover);
+}
+
+body[data-theme="dark"] .gv-data-table .table-responsive table.table > tbody > tr:is(.selected, [aria-selected="true"]) > td {
+    background: var(--gv-table-selected);
+}
+
+body[data-theme="dark"] .gv-data-table .table-responsive table.table > tbody > tr > td :is(.role-guard, .permission-guard) {
+    background: transparent;
+    color: var(--gv-table-secondary);
+}
+
+body[data-theme="dark"] .gv-data-table .table-responsive table.table > tbody > tr > td :is(.user-action.view, .role-action.view, .permission-action.view, .history-action) {
+    border-color: #615b91;
+    color: #c5bfff;
+}
+
+body[data-theme="dark"] .gv-data-table .table-responsive table.table > tbody > tr > td :is(.user-action.edit, .role-action.edit, .permission-action.edit, .rate-action.edit) {
+    border-color: #4b5265;
+    color: #d0d7e2;
+}
+
+body[data-theme="dark"] .gv-data-table .table-responsive table.table > tbody > tr > td :is(.user-action.delete, .role-action.delete, .permission-action.delete) {
+    border-color: #804550;
+    color: #ff9baa;
+}
