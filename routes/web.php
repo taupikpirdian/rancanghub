@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\InfraSourceController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
@@ -14,6 +15,13 @@ Route::middleware('guest')->group(function (): void {
 Route::middleware('auth')->group(function (): void {
     Route::inertia('/', 'Dashboard/Index')->name('home');
     Route::inertia('/about', 'About')->name('about');
+    Route::controller(InfraSourceController::class)->prefix('infra/sources')->name('infra.sources.')->group(function (): void {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'store')->name('store');
+        Route::put('/{infraSource}', 'update')->name('update');
+        Route::patch('/{infraSource}/status', 'updateStatus')->name('status');
+        Route::delete('/{infraSource}', 'destroy')->name('destroy');
+    });
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
     Route::middleware('role:superadmin')->group(function (): void {

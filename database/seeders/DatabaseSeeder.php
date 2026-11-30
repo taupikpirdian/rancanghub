@@ -20,7 +20,10 @@ class DatabaseSeeder extends Seeder
         ]);
 
         if (app()->environment(['local', 'testing'])) {
-            $this->call(DummyUserSeeder::class);
+            $this->call([
+                DummyUserSeeder::class,
+                InfraSourceSeeder::class,
+            ]);
         }
     }
 }

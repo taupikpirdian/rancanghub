@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Repository\InfraSourceRepository;
+use App\Repository\Interfaces\InfraSourceRepositoryInterface;
 use App\Repository\Interfaces\PermissionRepositoryInterface;
 use App\Repository\Interfaces\RoleRepositoryInterface;
 use App\Repository\Interfaces\UserRepositoryInterface;
@@ -18,6 +20,7 @@ class RepositoryServiceProvider extends ServiceProvider
      * @var array<class-string, class-string>
      */
     public array $bindings = [
+        InfraSourceRepositoryInterface::class => InfraSourceRepository::class,
         PermissionRepositoryInterface::class => PermissionRepository::class,
         RoleRepositoryInterface::class => RoleRepository::class,
         UserRepositoryInterface::class => UserRepository::class,

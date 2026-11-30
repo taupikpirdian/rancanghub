@@ -25,8 +25,8 @@ class RoleSeeder extends Seeder
 
         $rolePermissions = [
             'superadmin' => PermissionSeeder::PERMISSION_NAMES,
-            'admin' => ['view dashboard', 'view users'],
-            'user' => ['view dashboard'],
+            'admin' => ['view dashboard', 'view users', 'view infra sources', 'create infra sources', 'update infra sources', 'delete infra sources'],
+            'user' => ['view dashboard', 'view infra sources'],
         ];
 
         foreach ($rolePermissions as $roleName => $names) {

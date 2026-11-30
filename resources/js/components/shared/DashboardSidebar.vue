@@ -60,6 +60,10 @@ function searchMenu(query) {
         sidebar.value?.querySelector('[data-menu="Dashboard"]')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
         return true;
     }
+    if ('source'.includes(term)) {
+        sidebar.value?.querySelector('[data-menu="Source"]')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return true;
+    }
     const group = menuGroups.value.find(
         g => g.label.toLowerCase().includes(term)
             || g.items.some(item => item.label.toLowerCase().includes(term)),
@@ -100,7 +104,7 @@ defineExpose({ searchMenu });
                     <span>Dashboard</span>
                 </Link>
             </div>
-            <div v-if="menuGroups.length" class="menu-title" aria-hidden="true"><span>NAVIGASI</span></div>
+            <div v-if="menuGroups.length" class="menu-title" aria-hidden="true"><span>MASTER DATA</span></div>
             <div v-for="group in menuGroups" :key="group.label" :data-menu="group.label">
                 <button
                     type="button"
@@ -125,6 +129,17 @@ defineExpose({ searchMenu });
                         </div>
                     </div>
                 </Transition>
+            </div>
+            <div class="menu-title" aria-hidden="true"><span>INFRA</span></div>
+            <div data-menu="Source">
+                <Link
+                    :href="page.props.navigation.infraSources"
+                    class="menu-entry"
+                    :class="{ selected: page.component === 'Infra/Sources/Index' }"
+                >
+                    <i data-feather="database" class="sidebar-icon"></i>
+                    <span>Source</span>
+                </Link>
             </div>
         </nav>
         <div class="sidebar-user">

@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Services\InfraSourceService;
+use App\Services\Interfaces\InfraSourceServiceInterface;
 use App\Services\Interfaces\PermissionServiceInterface;
 use App\Services\Interfaces\RoleServiceInterface;
 use App\Services\Interfaces\UserServiceInterface;
@@ -18,6 +20,7 @@ class ServiceServiceProvider extends ServiceProvider
      * @var array<class-string, class-string>
      */
     public array $bindings = [
+        InfraSourceServiceInterface::class => InfraSourceService::class,
         PermissionServiceInterface::class => PermissionService::class,
         RoleServiceInterface::class => RoleService::class,
         UserServiceInterface::class => UserService::class,

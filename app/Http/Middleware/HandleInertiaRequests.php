@@ -58,6 +58,7 @@ class HandleInertiaRequests extends Middleware
             'navigation' => [
                 'home' => route('home', absolute: false),
                 'about' => route('about', absolute: false),
+                'infraSources' => route('infra.sources.index', absolute: false),
                 'login' => route('login', absolute: false),
                 'logout' => route('logout', absolute: false),
                 'users' => route('users.index', absolute: false),
