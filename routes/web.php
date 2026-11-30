@@ -6,6 +6,8 @@ use App\Http\Controllers\InfraServerController;
 use App\Http\Controllers\InfraSourceController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\ServiceCatalogController;
+use App\Http\Controllers\ServiceCategoryController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -37,6 +39,20 @@ Route::middleware('auth')->group(function (): void {
         Route::put('/{infraServer}', 'update')->name('update');
         Route::patch('/{infraServer}/status', 'updateStatus')->name('status');
         Route::delete('/{infraServer}', 'destroy')->name('destroy');
+    });
+    Route::controller(ServiceCategoryController::class)->prefix('services/categories')->name('services.categories.')->group(function (): void {
+        Route::get('/', 'index')->middleware('permission:view service categories')->name('index');
+        Route::post('/', 'store')->middleware('permission:create service categories')->name('store');
+        Route::put('/{serviceCategory}', 'update')->middleware('permission:update service categories')->name('update');
+        Route::patch('/{serviceCategory}/status', 'updateStatus')->middleware('permission:update service categories')->name('status');
+        Route::delete('/{serviceCategory}', 'destroy')->middleware('permission:delete service categories')->name('destroy');
+    });
+    Route::controller(ServiceCatalogController::class)->prefix('services/catalogs')->name('services.catalogs.')->group(function (): void {
+        Route::get('/', 'index')->middleware('permission:view service catalogs')->name('index');
+        Route::post('/', 'store')->middleware('permission:create service catalogs')->name('store');
+        Route::put('/{serviceCatalog}', 'update')->middleware('permission:update service catalogs')->name('update');
+        Route::patch('/{serviceCatalog}/status', 'updateStatus')->middleware('permission:update service catalogs')->name('status');
+        Route::delete('/{serviceCatalog}', 'destroy')->middleware('permission:delete service catalogs')->name('destroy');
     });
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 

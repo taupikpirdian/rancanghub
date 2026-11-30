@@ -36,6 +36,7 @@ const permissionSections = [
     { key: 'general', label: 'Umum', icon: 'ri-dashboard-line', names: ['view dashboard'] },
     { key: 'users', label: 'User Management', icon: 'ri-group-line', names: ['view users', 'create users', 'update users', 'delete users', 'view roles', 'create roles', 'update roles', 'delete roles', 'view permissions', 'create permissions', 'update permissions', 'delete permissions'] },
     { key: 'clients', label: 'Client', icon: 'ri-building-2-line', names: ['view clients', 'create clients', 'update clients', 'delete clients'] },
+    { key: 'services', label: 'Service Management', icon: 'ri-customer-service-2-line', names: ['view service categories', 'create service categories', 'update service categories', 'delete service categories', 'view service catalogs', 'create service catalogs', 'update service catalogs', 'delete service catalogs'] },
     { key: 'infra', label: 'Infra', icon: 'ri-server-line', names: ['view infra sources', 'create infra sources', 'update infra sources', 'delete infra sources', 'view infra servers', 'create infra servers', 'update infra servers', 'delete infra servers'] },
 ];
 const permissionSectionByName = new Map(permissionSections.flatMap(section => section.names.map(name => [name, section.key])));

@@ -10,9 +10,13 @@ use App\Repository\Interfaces\InfraServerRepositoryInterface;
 use App\Repository\Interfaces\InfraSourceRepositoryInterface;
 use App\Repository\Interfaces\PermissionRepositoryInterface;
 use App\Repository\Interfaces\RoleRepositoryInterface;
+use App\Repository\Interfaces\ServiceCatalogRepositoryInterface;
+use App\Repository\Interfaces\ServiceCategoryRepositoryInterface;
 use App\Repository\Interfaces\UserRepositoryInterface;
 use App\Repository\PermissionRepository;
 use App\Repository\RoleRepository;
+use App\Repository\ServiceCatalogRepository;
+use App\Repository\ServiceCategoryRepository;
 use App\Repository\UserRepository;
 use Illuminate\Support\ServiceProvider;
 
@@ -29,6 +33,8 @@ class RepositoryServiceProvider extends ServiceProvider
         InfraSourceRepositoryInterface::class => InfraSourceRepository::class,
         PermissionRepositoryInterface::class => PermissionRepository::class,
         RoleRepositoryInterface::class => RoleRepository::class,
+        ServiceCatalogRepositoryInterface::class => ServiceCatalogRepository::class,
+        ServiceCategoryRepositoryInterface::class => ServiceCategoryRepository::class,
         UserRepositoryInterface::class => UserRepository::class,
     ];
 

@@ -32,6 +32,14 @@ class RoleSeeder extends Seeder
                 'create clients',
                 'update clients',
                 'delete clients',
+                'view service categories',
+                'create service categories',
+                'update service categories',
+                'delete service categories',
+                'view service catalogs',
+                'create service catalogs',
+                'update service catalogs',
+                'delete service catalogs',
                 'view infra sources',
                 'create infra sources',
                 'update infra sources',
@@ -41,7 +49,14 @@ class RoleSeeder extends Seeder
                 'update infra servers',
                 'delete infra servers',
             ],
-            'user' => ['view dashboard', 'view clients', 'view infra sources', 'view infra servers'],
+            'user' => [
+                'view dashboard',
+                'view clients',
+                'view service categories',
+                'view service catalogs',
+                'view infra sources',
+                'view infra servers',
+            ],
         ];
 
         foreach ($rolePermissions as $roleName => $names) {

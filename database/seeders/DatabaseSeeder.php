@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RoleSeeder::class,
             UserSeeder::class,
+            ServiceCategorySeeder::class,
         ]);
 
         if (app()->environment(['local', 'testing'])) {
@@ -25,6 +26,7 @@ class DatabaseSeeder extends Seeder
                 ClientSeeder::class,
                 InfraSourceSeeder::class,
                 InfraServerSeeder::class,
+                ServiceCatalogSeeder::class,
             ]);
         }
     }

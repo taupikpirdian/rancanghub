@@ -66,6 +66,10 @@ function searchMenu(query) {
         sidebar.value?.querySelector('[data-menu="Client"]')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
         return true;
     }
+    if (page.props.auth?.canViewServiceCatalogs && ('service catalog'.includes(term) || 'service management'.includes(term))) {
+        sidebar.value?.querySelector('[data-menu="Service Catalog"]')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return true;
+    }
     if ('source'.includes(term)) {
         sidebar.value?.querySelector('[data-menu="Source"]')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
         return true;
@@ -169,6 +173,17 @@ defineExpose({ searchMenu });
                 >
                     <i data-feather="server" class="sidebar-icon"></i>
                     <span>Server</span>
+                </Link>
+            </div>
+            <div v-if="page.props.auth?.canViewServiceCatalogs" class="menu-title" aria-hidden="true"><span>SERVICE MANAGEMENT</span></div>
+            <div v-if="page.props.auth?.canViewServiceCatalogs" data-menu="Service Catalog">
+                <Link
+                    :href="page.props.navigation.serviceCatalogs"
+                    class="menu-entry"
+                    :class="{ selected: page.component === 'Services/Catalogs/Index' }"
+                >
+                    <i data-feather="layers" class="sidebar-icon"></i>
+                    <span>Service Catalog</span>
                 </Link>
             </div>
         </nav>

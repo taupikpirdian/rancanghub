@@ -41,6 +41,14 @@ class HandleInertiaRequests extends Middleware
         $canCreateClients = $user?->exists && $user->can('create clients');
         $canUpdateClients = $user?->exists && $user->can('update clients');
         $canDeleteClients = $user?->exists && $user->can('delete clients');
+        $canViewServiceCategories = $user?->exists && $user->can('view service categories');
+        $canCreateServiceCategories = $user?->exists && $user->can('create service categories');
+        $canUpdateServiceCategories = $user?->exists && $user->can('update service categories');
+        $canDeleteServiceCategories = $user?->exists && $user->can('delete service categories');
+        $canViewServiceCatalogs = $user?->exists && $user->can('view service catalogs');
+        $canCreateServiceCatalogs = $user?->exists && $user->can('create service catalogs');
+        $canUpdateServiceCatalogs = $user?->exists && $user->can('update service catalogs');
+        $canDeleteServiceCatalogs = $user?->exists && $user->can('delete service catalogs');
 
         return [
             ...parent::share($request),
@@ -63,6 +71,15 @@ class HandleInertiaRequests extends Middleware
                 'canCreateClients' => $canCreateClients,
                 'canUpdateClients' => $canUpdateClients,
                 'canDeleteClients' => $canDeleteClients,
+                'canManageServices' => $canViewServiceCatalogs,
+                'canViewServiceCategories' => $canViewServiceCategories,
+                'canCreateServiceCategories' => $canCreateServiceCategories,
+                'canUpdateServiceCategories' => $canUpdateServiceCategories,
+                'canDeleteServiceCategories' => $canDeleteServiceCategories,
+                'canViewServiceCatalogs' => $canViewServiceCatalogs,
+                'canCreateServiceCatalogs' => $canCreateServiceCatalogs,
+                'canUpdateServiceCatalogs' => $canUpdateServiceCatalogs,
+                'canDeleteServiceCatalogs' => $canDeleteServiceCatalogs,
             ],
             'navigation' => [
                 'home' => route('home', absolute: false),
@@ -70,6 +87,8 @@ class HandleInertiaRequests extends Middleware
                 'clients' => route('clients.index', absolute: false),
                 'infraSources' => route('infra.sources.index', absolute: false),
                 'infraServers' => route('infra.servers.index', absolute: false),
+                'serviceCatalogs' => route('services.catalogs.index', absolute: false),
+                'serviceCategories' => route('services.categories.index', absolute: false),
                 'login' => route('login', absolute: false),
                 'logout' => route('logout', absolute: false),
                 'users' => route('users.index', absolute: false),

@@ -10,9 +10,13 @@ use App\Services\Interfaces\InfraServerServiceInterface;
 use App\Services\Interfaces\InfraSourceServiceInterface;
 use App\Services\Interfaces\PermissionServiceInterface;
 use App\Services\Interfaces\RoleServiceInterface;
+use App\Services\Interfaces\ServiceCatalogServiceInterface;
+use App\Services\Interfaces\ServiceCategoryServiceInterface;
 use App\Services\Interfaces\UserServiceInterface;
 use App\Services\PermissionService;
 use App\Services\RoleService;
+use App\Services\ServiceCatalogService;
+use App\Services\ServiceCategoryService;
 use App\Services\UserService;
 use Illuminate\Support\ServiceProvider;
 
@@ -29,6 +33,8 @@ class ServiceServiceProvider extends ServiceProvider
         InfraSourceServiceInterface::class => InfraSourceService::class,
         PermissionServiceInterface::class => PermissionService::class,
         RoleServiceInterface::class => RoleService::class,
+        ServiceCatalogServiceInterface::class => ServiceCatalogService::class,
+        ServiceCategoryServiceInterface::class => ServiceCategoryService::class,
         UserServiceInterface::class => UserService::class,
     ];
 

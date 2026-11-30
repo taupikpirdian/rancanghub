@@ -1,17 +1,17 @@
 {
-  "_DashboardLayout-B4IgkAW3.css": {
-    "file": "assets/DashboardLayout-B4IgkAW3.css",
-    "src": "_DashboardLayout-B4IgkAW3.css"
+  "_DashboardLayout-Bvmt6ibD.css": {
+    "file": "assets/DashboardLayout-Bvmt6ibD.css",
+    "src": "_DashboardLayout-Bvmt6ibD.css"
   },
-  "_DashboardLayout-Bu_M66eC.js": {
-    "file": "assets/DashboardLayout-Bu_M66eC.js",
+  "_DashboardLayout-bDdxI8le.js": {
+    "file": "assets/DashboardLayout-bDdxI8le.js",
     "name": "DashboardLayout",
     "imports": [
       "resources/js/app.js",
       "__plugin-vue_export-helper-BDNMzG2s.js"
     ],
     "css": [
-      "assets/DashboardLayout-B4IgkAW3.css"
+      "assets/DashboardLayout-Bvmt6ibD.css"
     ]
   },
   "__plugin-vue_export-helper-BDNMzG2s.js": {
@@ -46,8 +46,8 @@
     "file": "assets/instrument-sans-600-normal-B9e8oLYv.woff",
     "src": "_instrument-sans-600-normal-B9e8oLYv.woff"
   },
-  "_useUnsavedChanges-D3Sq5J3N.js": {
-    "file": "assets/useUnsavedChanges-D3Sq5J3N.js",
+  "_useUnsavedChanges-CqoMG18u.js": {
+    "file": "assets/useUnsavedChanges-CqoMG18u.js",
     "name": "useUnsavedChanges",
     "imports": [
       "resources/js/app.js"
@@ -63,7 +63,7 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-BF5oepgF.js",
+    "file": "assets/app-09REGqbj.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -76,21 +76,24 @@
       "resources/js/pages/Infra/Sources/Index.vue",
       "resources/js/pages/Permissions/Index.vue",
       "resources/js/pages/Roles/Index.vue",
+      "resources/js/pages/Services/Catalogs/Index.vue",
+      "resources/js/pages/Services/Components/CategoryManagementModal.vue",
+      "resources/js/pages/Services/Components/ServiceCatalogForm.vue",
       "resources/js/pages/Users/Index.vue"
     ]
   },
   "resources/js/pages/About.vue": {
-    "file": "assets/About-Dl9jwut4.js",
+    "file": "assets/About-CztAoCTZ.js",
     "name": "About",
     "src": "resources/js/pages/About.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_DashboardLayout-Bu_M66eC.js"
+      "_DashboardLayout-bDdxI8le.js"
     ]
   },
   "resources/js/pages/Auth/Login.vue": {
-    "file": "assets/Login-cXmvFsiw.js",
+    "file": "assets/Login-CgpslAgH.js",
     "name": "Login",
     "src": "resources/js/pages/Auth/Login.vue",
     "isDynamicEntry": true,
@@ -103,14 +106,14 @@
     ]
   },
   "resources/js/pages/Clients/Index.vue": {
-    "file": "assets/Index-BKKnzi9G.js",
+    "file": "assets/Index-CettSo-e.js",
     "name": "Index",
     "src": "resources/js/pages/Clients/Index.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_DashboardLayout-Bu_M66eC.js",
-      "_useUnsavedChanges-D3Sq5J3N.js",
+      "_DashboardLayout-bDdxI8le.js",
+      "_useUnsavedChanges-CqoMG18u.js",
       "__plugin-vue_export-helper-BDNMzG2s.js"
     ],
     "css": [
@@ -118,24 +121,24 @@
     ]
   },
   "resources/js/pages/Dashboard/Index.vue": {
-    "file": "assets/Index-lK8iEtVM.js",
+    "file": "assets/Index-C10T7grt.js",
     "name": "Index",
     "src": "resources/js/pages/Dashboard/Index.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_DashboardLayout-Bu_M66eC.js"
+      "_DashboardLayout-bDdxI8le.js"
     ]
   },
   "resources/js/pages/Infra/Servers/Index.vue": {
-    "file": "assets/Index-DDV7OjPe.js",
+    "file": "assets/Index-DPbryi5E.js",
     "name": "Index",
     "src": "resources/js/pages/Infra/Servers/Index.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_DashboardLayout-Bu_M66eC.js",
-      "_useUnsavedChanges-D3Sq5J3N.js",
+      "_DashboardLayout-bDdxI8le.js",
+      "_useUnsavedChanges-CqoMG18u.js",
       "__plugin-vue_export-helper-BDNMzG2s.js"
     ],
     "css": [
@@ -143,14 +146,14 @@
     ]
   },
   "resources/js/pages/Infra/Sources/Index.vue": {
-    "file": "assets/Index--YW8ZWb-.js",
+    "file": "assets/Index-BYGp-qaY.js",
     "name": "Index",
     "src": "resources/js/pages/Infra/Sources/Index.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_DashboardLayout-Bu_M66eC.js",
-      "_useUnsavedChanges-D3Sq5J3N.js",
+      "_DashboardLayout-bDdxI8le.js",
+      "_useUnsavedChanges-CqoMG18u.js",
       "__plugin-vue_export-helper-BDNMzG2s.js"
     ],
     "css": [
@@ -158,14 +161,14 @@
     ]
   },
   "resources/js/pages/Permissions/Index.vue": {
-    "file": "assets/Index-CsR1HsUn.js",
+    "file": "assets/Index-jCeKZK4y.js",
     "name": "Index",
     "src": "resources/js/pages/Permissions/Index.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_DashboardLayout-Bu_M66eC.js",
-      "_useUnsavedChanges-D3Sq5J3N.js",
+      "_DashboardLayout-bDdxI8le.js",
+      "_useUnsavedChanges-CqoMG18u.js",
       "__plugin-vue_export-helper-BDNMzG2s.js"
     ],
     "css": [
@@ -173,29 +176,73 @@
     ]
   },
   "resources/js/pages/Roles/Index.vue": {
-    "file": "assets/Index-DbnJe7eG.js",
+    "file": "assets/Index-CquTnr9U.js",
     "name": "Index",
     "src": "resources/js/pages/Roles/Index.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_DashboardLayout-Bu_M66eC.js",
-      "_useUnsavedChanges-D3Sq5J3N.js",
+      "_DashboardLayout-bDdxI8le.js",
+      "_useUnsavedChanges-CqoMG18u.js",
       "__plugin-vue_export-helper-BDNMzG2s.js"
     ],
     "css": [
-      "assets/Index-CPXJt_JP.css"
+      "assets/Index-Mq6VoENC.css"
+    ]
+  },
+  "resources/js/pages/Services/Catalogs/Index.vue": {
+    "file": "assets/Index-CPSa2TkZ.js",
+    "name": "Index",
+    "src": "resources/js/pages/Services/Catalogs/Index.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_DashboardLayout-bDdxI8le.js",
+      "resources/js/pages/Services/Components/CategoryManagementModal.vue",
+      "resources/js/pages/Services/Components/ServiceCatalogForm.vue",
+      "_useUnsavedChanges-CqoMG18u.js",
+      "__plugin-vue_export-helper-BDNMzG2s.js"
+    ],
+    "css": [
+      "assets/Index-xcNGwNXH.css"
+    ]
+  },
+  "resources/js/pages/Services/Components/CategoryManagementModal.vue": {
+    "file": "assets/CategoryManagementModal-DYnNREi8.js",
+    "name": "CategoryManagementModal",
+    "src": "resources/js/pages/Services/Components/CategoryManagementModal.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_useUnsavedChanges-CqoMG18u.js",
+      "__plugin-vue_export-helper-BDNMzG2s.js"
+    ],
+    "css": [
+      "assets/CategoryManagementModal-Dg6Oi9yo.css"
+    ]
+  },
+  "resources/js/pages/Services/Components/ServiceCatalogForm.vue": {
+    "file": "assets/ServiceCatalogForm-B775AhqI.js",
+    "name": "ServiceCatalogForm",
+    "src": "resources/js/pages/Services/Components/ServiceCatalogForm.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "__plugin-vue_export-helper-BDNMzG2s.js"
+    ],
+    "css": [
+      "assets/ServiceCatalogForm-2_hjOPZi.css"
     ]
   },
   "resources/js/pages/Users/Index.vue": {
-    "file": "assets/Index-MpCC5ki_.js",
+    "file": "assets/Index-BJiPom_K.js",
     "name": "Index",
     "src": "resources/js/pages/Users/Index.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_DashboardLayout-Bu_M66eC.js",
-      "_useUnsavedChanges-D3Sq5J3N.js",
+      "_DashboardLayout-bDdxI8le.js",
+      "_useUnsavedChanges-CqoMG18u.js",
       "__plugin-vue_export-helper-BDNMzG2s.js"
     ],
     "css": [
