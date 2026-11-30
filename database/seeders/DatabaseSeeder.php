@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             $this->call([
                 DummyUserSeeder::class,
                 InfraSourceSeeder::class,
+                InfraServerSeeder::class,
             ]);
         }
     }

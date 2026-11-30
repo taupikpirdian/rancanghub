@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\InfraServerController;
 use App\Http\Controllers\InfraSourceController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\RoleController;
@@ -21,6 +22,13 @@ Route::middleware('auth')->group(function (): void {
         Route::put('/{infraSource}', 'update')->name('update');
         Route::patch('/{infraSource}/status', 'updateStatus')->name('status');
         Route::delete('/{infraSource}', 'destroy')->name('destroy');
+    });
+    Route::controller(InfraServerController::class)->prefix('infra/servers')->name('infra.servers.')->group(function (): void {
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'store')->name('store');
+        Route::put('/{infraServer}', 'update')->name('update');
+        Route::patch('/{infraServer}/status', 'updateStatus')->name('status');
+        Route::delete('/{infraServer}', 'destroy')->name('destroy');
     });
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 

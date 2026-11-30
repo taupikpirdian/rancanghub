@@ -6,6 +6,7 @@ use Database\Factories\InfraSourceFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['name', 'type', 'website', 'notes', 'status'])]
 class InfraSource extends Model
@@ -36,4 +37,12 @@ class InfraSource extends Model
         self::STATUS_ACTIVE,
         self::STATUS_INACTIVE,
     ];
+
+    /**
+     * @return HasMany<InfraServer, $this>
+     */
+    public function servers(): HasMany
+    {
+        return $this->hasMany(InfraServer::class, 'infra_source_id');
+    }
 }

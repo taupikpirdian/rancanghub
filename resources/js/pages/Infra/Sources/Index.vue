@@ -111,6 +111,11 @@ async function toggleStatus(source) {
 
 /* ---------- Delete ---------- */
 async function deleteSource(source) {
+    if (!source.can_delete) {
+        await alert.error(source.delete_blocked_reason ?? 'Source tidak dapat dihapus.');
+        return;
+    }
+
     const confirmed = await alert.confirm({
         title: 'Hapus source?',
         text: `Source "${source.name}" akan dihapus permanen.`,
@@ -124,7 +129,7 @@ async function deleteSource(source) {
         preserveState: true,
         preserveScroll: true,
         onSuccess: () => alert.success(`Source ${source.name} berhasil dihapus.`),
-        onError: () => alert.error('Source gagal dihapus.'),
+        onError: errors => alert.error(errors.source ?? 'Source gagal dihapus.'),
     });
 }
 
@@ -324,7 +329,13 @@ onBeforeUnmount(() => {
                                         <button type="button" class="source-action edit" @click="openSource(source, 'edit')">
                                             <i class="ri-pencil-line" aria-hidden="true"></i>Edit
                                         </button>
-                                        <button type="button" class="source-action delete" @click="deleteSource(source)">
+                                        <button
+                                            type="button"
+                                            class="source-action delete"
+                                            :disabled="source.can_delete === false"
+                                            :title="source.delete_blocked_reason || 'Hapus source'"
+                                            @click="deleteSource(source)"
+                                        >
                                             <i class="ri-delete-bin-line" aria-hidden="true"></i>Hapus
                                         </button>
                                     </span>
@@ -658,8 +669,9 @@ onBeforeUnmount(() => {
 .source-table-wrap :deep(.source-action.view) { border-color: #6961f0; color: #5147e6; }
 .source-table-wrap :deep(.source-action.edit) { border-color: #9697b0; color: #2f3053; }
 .source-table-wrap :deep(.source-action.delete) { border-color: #fb597e; color: #ef2f5c; }
-.source-table-wrap :deep(.source-action:hover) { background: #f0f0ff; }
-.source-table-wrap :deep(.source-action.delete:hover) { background: #fff0f3; }
+.source-table-wrap :deep(.source-action:disabled) { opacity: .45; cursor: not-allowed; }
+.source-table-wrap :deep(.source-action:not(:disabled):hover) { background: #f0f0ff; }
+.source-table-wrap :deep(.source-action.delete:not(:disabled):hover) { background: #fff0f3; }
 
 .source-empty { padding: 26px 14px; color: #77799f; text-align: center; }
 .source-table-footer { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 22px; font-size: 14px; }

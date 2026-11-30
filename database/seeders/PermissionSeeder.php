@@ -29,6 +29,10 @@ class PermissionSeeder extends Seeder
         'create infra sources',
         'update infra sources',
         'delete infra sources',
+        'view infra servers',
+        'create infra servers',
+        'update infra servers',
+        'delete infra servers',
     ];
 
     /**

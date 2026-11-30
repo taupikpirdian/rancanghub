@@ -9,6 +9,7 @@ use App\Models\InfraSource;
 use App\Services\Interfaces\InfraSourceServiceInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -62,7 +63,12 @@ class InfraSourceController extends Controller
     public function destroy(InfraSource $infraSource): RedirectResponse
     {
         $name = $infraSource->name;
-        $this->infraSourceService->deleteSource($infraSource);
+
+        try {
+            $this->infraSourceService->deleteSource($infraSource);
+        } catch (ValidationException $exception) {
+            return redirect()->route('infra.sources.index')->withErrors($exception->errors());
+        }
 
         return redirect()->route('infra.sources.index')->with('success', "Source {$name} berhasil dihapus.");
     }

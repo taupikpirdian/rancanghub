@@ -64,6 +64,10 @@ function searchMenu(query) {
         sidebar.value?.querySelector('[data-menu="Source"]')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
         return true;
     }
+    if ('server'.includes(term)) {
+        sidebar.value?.querySelector('[data-menu="Server"]')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return true;
+    }
     const group = menuGroups.value.find(
         g => g.label.toLowerCase().includes(term)
             || g.items.some(item => item.label.toLowerCase().includes(term)),
@@ -139,6 +143,16 @@ defineExpose({ searchMenu });
                 >
                     <i data-feather="database" class="sidebar-icon"></i>
                     <span>Source</span>
+                </Link>
+            </div>
+            <div data-menu="Server">
+                <Link
+                    :href="page.props.navigation.infraServers"
+                    class="menu-entry"
+                    :class="{ selected: page.component === 'Infra/Servers/Index' }"
+                >
+                    <i data-feather="server" class="sidebar-icon"></i>
+                    <span>Server</span>
                 </Link>
             </div>
         </nav>

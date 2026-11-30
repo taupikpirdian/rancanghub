@@ -30,6 +30,11 @@ interface InfraSourceRepositoryInterface
     public function update(InfraSource $infraSource, array $data): InfraSource;
 
     /**
+     * Check whether the source is used by any server.
+     */
+    public function hasServers(InfraSource $infraSource): bool;
+
+    /**
      * Delete an infrastructure source.
      */
     public function delete(InfraSource $infraSource): bool;

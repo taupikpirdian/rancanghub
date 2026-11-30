@@ -5,9 +5,12 @@ namespace App\Services;
 use App\Models\InfraSource;
 use App\Repository\Interfaces\InfraSourceRepositoryInterface;
 use App\Services\Interfaces\InfraSourceServiceInterface;
+use Illuminate\Validation\ValidationException;
 
 class InfraSourceService implements InfraSourceServiceInterface
 {
+    public const DELETE_BLOCKED_BY_SERVERS = 'Source tidak dapat dihapus karena masih digunakan oleh server.';
+
     public function __construct(
         private readonly InfraSourceRepositoryInterface $infraSourceRepository,
     ) {}
@@ -24,6 +27,8 @@ class InfraSourceService implements InfraSourceServiceInterface
 
         return [
             'data' => $page->getCollection()->map(function (InfraSource $source): array {
+                $serversCount = (int) ($source->servers_count ?? 0);
+
                 return [
                     'id' => $source->id,
                     'name' => $source->name,
@@ -31,6 +36,9 @@ class InfraSourceService implements InfraSourceServiceInterface
                     'website' => $source->website,
                     'notes' => $source->notes,
                     'status' => $source->status,
+                    'servers_count' => $serversCount,
+                    'can_delete' => $serversCount === 0,
+                    'delete_blocked_reason' => $serversCount > 0 ? self::DELETE_BLOCKED_BY_SERVERS : null,
                     'created_at' => $source->created_at?->toIso8601String(),
                     'updated_at' => $source->updated_at?->toIso8601String(),
                 ];
@@ -95,9 +103,17 @@ class InfraSourceService implements InfraSourceServiceInterface
 
     /**
      * Delete an infrastructure source.
+     *
+     * @throws ValidationException
      */
     public function deleteSource(InfraSource $infraSource): void
     {
+        if ($this->infraSourceRepository->hasServers($infraSource)) {
+            throw ValidationException::withMessages([
+                'source' => self::DELETE_BLOCKED_BY_SERVERS,
+            ]);
+        }
+
         $this->infraSourceRepository->delete($infraSource);
     }
 }

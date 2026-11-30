@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\InfraServer;
 use App\Models\InfraSource;
 use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
@@ -109,5 +110,18 @@ class InfraSourceCrudTest extends TestCase
             'type' => 'external',
             'status' => 'active',
         ])->assertSessionHasErrors(['name']);
+    }
+
+    public function test_source_cannot_be_deleted_when_used_by_servers(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $source = InfraSource::factory()->internal()->create();
+        InfraServer::factory()->create(['infra_source_id' => $source->id]);
+
+        $this->delete('/infra/sources/'.$source->id)
+            ->assertRedirect('/infra/sources')
+            ->assertSessionHasErrors('source');
+
+        $this->assertDatabaseHas('infra_sources', ['id' => $source->id]);
     }
 }

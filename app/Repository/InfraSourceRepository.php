@@ -20,6 +20,7 @@ class InfraSourceRepository implements InfraSourceRepositoryInterface
         $search = $filters['search'];
 
         return InfraSource::query()
+            ->withCount('servers')
             ->when($search !== '', fn (Builder $query) => $query->where(fn (Builder $query) => $query
                 ->where('name', 'like', '%'.$search.'%')
                 ->orWhere('website', 'like', '%'.$search.'%')
@@ -51,6 +52,14 @@ class InfraSourceRepository implements InfraSourceRepositoryInterface
         $infraSource->update($data);
 
         return $infraSource;
+    }
+
+    /**
+     * Check whether the source is used by any server.
+     */
+    public function hasServers(InfraSource $infraSource): bool
+    {
+        return $infraSource->servers()->exists();
     }
 
     /**
