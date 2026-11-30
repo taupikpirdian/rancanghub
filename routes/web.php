@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\ClientController;
 use App\Http\Controllers\InfraServerController;
 use App\Http\Controllers\InfraSourceController;
 use App\Http\Controllers\PermissionController;
@@ -16,6 +17,13 @@ Route::middleware('guest')->group(function (): void {
 Route::middleware('auth')->group(function (): void {
     Route::inertia('/', 'Dashboard/Index')->name('home');
     Route::inertia('/about', 'About')->name('about');
+    Route::controller(ClientController::class)->prefix('clients')->name('clients.')->group(function (): void {
+        Route::get('/', 'index')->middleware('permission:view clients')->name('index');
+        Route::post('/', 'store')->middleware('permission:create clients')->name('store');
+        Route::put('/{client}', 'update')->middleware('permission:update clients')->name('update');
+        Route::patch('/{client}/status', 'updateStatus')->middleware('permission:update clients')->name('status');
+        Route::delete('/{client}', 'destroy')->middleware('permission:delete clients')->name('destroy');
+    });
     Route::controller(InfraSourceController::class)->prefix('infra/sources')->name('infra.sources.')->group(function (): void {
         Route::get('/', 'index')->name('index');
         Route::post('/', 'store')->name('store');

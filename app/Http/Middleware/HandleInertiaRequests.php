@@ -37,6 +37,10 @@ class HandleInertiaRequests extends Middleware
     {
         $user = $request->user();
         $isSuperAdmin = $user?->exists && $user->hasRole('superadmin');
+        $canViewClients = $user?->exists && $user->can('view clients');
+        $canCreateClients = $user?->exists && $user->can('create clients');
+        $canUpdateClients = $user?->exists && $user->can('update clients');
+        $canDeleteClients = $user?->exists && $user->can('delete clients');
 
         return [
             ...parent::share($request),
@@ -54,10 +58,16 @@ class HandleInertiaRequests extends Middleware
                 'canManageRoles' => $isSuperAdmin,
                 'canManageUserManagement' => $isSuperAdmin,
                 'canManageUsers' => $isSuperAdmin,
+                'canManageMasterData' => $isSuperAdmin || $canViewClients,
+                'canViewClients' => $canViewClients,
+                'canCreateClients' => $canCreateClients,
+                'canUpdateClients' => $canUpdateClients,
+                'canDeleteClients' => $canDeleteClients,
             ],
             'navigation' => [
                 'home' => route('home', absolute: false),
                 'about' => route('about', absolute: false),
+                'clients' => route('clients.index', absolute: false),
                 'infraSources' => route('infra.sources.index', absolute: false),
                 'infraServers' => route('infra.servers.index', absolute: false),
                 'login' => route('login', absolute: false),

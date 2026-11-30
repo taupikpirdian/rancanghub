@@ -28,6 +28,10 @@ class RoleSeeder extends Seeder
             'admin' => [
                 'view dashboard',
                 'view users',
+                'view clients',
+                'create clients',
+                'update clients',
+                'delete clients',
                 'view infra sources',
                 'create infra sources',
                 'update infra sources',
@@ -37,12 +41,12 @@ class RoleSeeder extends Seeder
                 'update infra servers',
                 'delete infra servers',
             ],
-            'user' => ['view dashboard', 'view infra sources', 'view infra servers'],
+            'user' => ['view dashboard', 'view clients', 'view infra sources', 'view infra servers'],
         ];
 
         foreach ($rolePermissions as $roleName => $names) {
             $role = Role::firstOrCreate(['name' => $roleName, 'guard_name' => 'web']);
-            $role->syncPermissions($permissions->whereIn('name', $names));
+            $role->givePermissionTo($permissions->whereIn('name', $names));
         }
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();

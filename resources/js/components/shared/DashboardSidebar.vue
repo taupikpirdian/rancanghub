@@ -54,10 +54,16 @@ const menuGroups = computed(() => {
     return groups;
 });
 
+const canManageMasterData = computed(() => menuGroups.value.length > 0 || Boolean(page.props.auth?.canViewClients));
+
 function searchMenu(query) {
     const term = query.toLowerCase();
     if ('dashboard'.includes(term)) {
         sidebar.value?.querySelector('[data-menu="Dashboard"]')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return true;
+    }
+    if (page.props.auth?.canViewClients && 'client'.includes(term)) {
+        sidebar.value?.querySelector('[data-menu="Client"]')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
         return true;
     }
     if ('source'.includes(term)) {
@@ -108,7 +114,7 @@ defineExpose({ searchMenu });
                     <span>Dashboard</span>
                 </Link>
             </div>
-            <div v-if="menuGroups.length" class="menu-title" aria-hidden="true"><span>MASTER DATA</span></div>
+            <div v-if="canManageMasterData" class="menu-title" aria-hidden="true"><span>MASTER DATA</span></div>
             <div v-for="group in menuGroups" :key="group.label" :data-menu="group.label">
                 <button
                     type="button"
@@ -133,6 +139,16 @@ defineExpose({ searchMenu });
                         </div>
                     </div>
                 </Transition>
+            </div>
+            <div v-if="page.props.auth?.canViewClients" data-menu="Client">
+                <Link
+                    :href="page.props.navigation.clients"
+                    class="menu-entry"
+                    :class="{ selected: page.component === 'Clients/Index' }"
+                >
+                    <i data-feather="briefcase" class="sidebar-icon"></i>
+                    <span>Client</span>
+                </Link>
             </div>
             <div class="menu-title" aria-hidden="true"><span>INFRA</span></div>
             <div data-menu="Source">
